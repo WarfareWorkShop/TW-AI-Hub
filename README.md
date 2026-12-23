@@ -66,4 +66,5 @@ $env:NUGET_PACKAGES = '<RUTA_CACHE_NUGET>'
 
 TW-AI-Hub es y será siempre **100 % gratuito y de código abierto (MIT)**, sin *paywalls*. Si disfrutas del mod y quieres apoyar voluntariamente el desarrollo y las pruebas en vivo del resto de entregas de Total War (*Warhammer III*, *Attila*, *Three Kingdoms*, *Shogun 2*, *Troy/Pharaoh*):
 
+- **Steam Workshop (Total War: Rome II `.pack`):** https://steamcommunity.com/sharedfiles/filedetails/?id=3861646032
 - **Ko-fi (W4rfare Workshop):** https://ko-fi.com/warfareworkshop
