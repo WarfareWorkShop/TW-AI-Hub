@@ -84,6 +84,13 @@ public static class Rome2ModInstaller
             }
         }
 
+        // Level 2 Battle VM controller (MIT pattern inspired by twaitwai/TWAI-Rome2_Battle-AI).
+        var battleVmPath = Path.Combine(rome2TemplateDirectory, "twai_r2_battle_vm.lua");
+        if (File.Exists(battleVmPath))
+        {
+            files["twaihub\\twai_r2_battle_vm.lua"] = File.ReadAllBytes(battleVmPath);
+        }
+
         Pfh4PackFile.WriteModPack(outputPackPath, files, Pfh4PackType.Mod);
     }
 

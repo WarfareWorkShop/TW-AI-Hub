@@ -1,6 +1,6 @@
 [English](en/TESTING.md) | **Español**
 
-# Pruebas y verificación — TW-AI-Hub (v1.1.3-beta)
+# Pruebas y verificación — TW-AI-Hub (v1.2.0-beta)
 
 ## Ejecución reproducible (sin red)
 
@@ -12,7 +12,7 @@ $env:RestoreIgnoreFailedSources = 'true'
 ./scripts/Verify.ps1 # o -Dotnet '<RUTA_SDK_DOTNET_10>\dotnet.exe'
 ```
 
-## Qué se verifica automáticamente (60 pruebas + 2 en vivo opcionales)
+## Qué se verifica automáticamente (61 pruebas + 5 en vivo opcionales)
 
 - `CoreTests`: aislamiento local/cloud, consentimiento cloud explícito, SHA-256 de propuestas, redacción de secretos y memoria JSON persistible.
 - `ProviderContractTests`: contratos HTTP simulados para `Ollama`, `LM Studio` (incluyendo reintento LM Link y `reasoning_content`), `OpenAI`, `Google Gemini` y `Anthropic`.
@@ -21,8 +21,8 @@ $env:RestoreIgnoreFailedSources = 'true'
 - `LogTailerAndDetectionTests`: lectura incremental/parcial/rotada de `script_log_*.txt`, parser de `libraryfolders.vdf` de Steam, `ModProfileManager` y los 6 adaptadores registrados.
 - `CatalogAndPersonaTests`: integridad de los **114 perfiles `soul.md`**, 5 estrategias por líder, y auditoría de las **78/78 facciones jugables de Total War: Rome II** en las 7 campañas y todos los DLCs/FLCs.
 - `FourModsIntegrationTests` y `Rome2ClonesTests`: mapa espacial ASCII, planificador multiturno, puente `Attila` TWASE, buzón/promesas, consola sandbox sin `eval` y clones nativos de Rome II.
-- `BattleAndMultiFactionTests`: Niveles 1–3 de batalla, sigilo de IA Enemiga, router dinámico multifacción, `BattleLogTailer` y saneador TTS `SanitizeForSpeech` (sin Markdown, JSON ni emojis).
-- `Rome2PackAndIntegrationTests` y `Rome2AllVariantsVerificationTests`: empaquetador nativo PFH4, instalación/restauración SHA-256, auditoría estática de los **9 scripts Lua** prohibiendo `string.find(`/`string.sub(` y validación en vivo (`TWAIHUB_ROME2_DATA`) con **0 colisiones** contra las 7 variantes oficiales de Rome II.
+- `BattleAndMultiFactionTests`: Niveles 1–3 de batalla, Nivel 2 (`twai_rome2_battle_state.json`, directivas tácticas `WITHDRAW_REFORM`/`SKIRMISH`/`RELEASE_AI` y paquete PFH4 de 10 scripts), sigilo de IA Enemiga, router dinámico multifacción, `BattleLogTailer` y saneador TTS `SanitizeForSpeech` (sin Markdown, JSON ni emojis).
+- `Rome2PackAndIntegrationTests` y `Rome2AllVariantsVerificationTests`: empaquetador nativo PFH4, instalación/restauración SHA-256, auditoría estática de los **10 scripts Lua** prohibiendo `string.find(`/`string.sub(` y validación en vivo (`TWAIHUB_ROME2_DATA`) con **0 colisiones** contra las 7 variantes oficiales de Rome II.
 - Compilación Release de **`TWAIHub.Studio`** (WPF `net10.0-windows`) y autocomprobación CLI en ES y EN.
 
 ## Qué sigue pendiente (requiere instalaciones reales adicionales)

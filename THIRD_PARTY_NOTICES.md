@@ -29,11 +29,18 @@ Este documento registra con precisión qué componentes y patrones de diseño se
 - **Licencia verificada:** **MIT License**
 - **Uso en v0.5.0:** contrato de integración y detección `TwaseBridgeContract.cs` para *Total War: Attila* (sin incluir binarios DLL de terceros; el usuario instala TWASE si utiliza Attila).
 
+### `twaitwai/TWAI-Rome2_Battle-AI` (TWAI — Battle AI Engine Overhaul)
+- **Repositorio:** `https://github.com/twaitwai/TWAI-Rome2_Battle-AI`
+- **Licencia verificada:** **MIT License**
+- **Uso en v1.2.0-beta (patrón de arquitectura adaptado en C# + Lua con atribución):**
+  - Patrón de arranque del puente en la VM real de batalla de *Total War: Rome II* desde `all_scripted.lua` (`UICreated("Campaign UI")` → `game:add_custom_battlefield(...)` para batallas de campaña, y `UICreated("Battle UI")` tras `FrontEnd UI` para batallas personalizadas) e inicialización de `battle_manager:new(empire_battle:new())` + `unitcontroller` / `alliance:create_ai_unit_planner()` en `game-mods/rome2/twai_r2_battle_vm.lua`.
+- **Nota:** implementación nativa propia en C# (`TWAIHub.Studio`) y Lua sin dependencia de Python, sin `Claude Code CLI` y sin archivos ni mapas precalculados externos.
+
 ```text
 Nota de atribución MIT:
 Se reconocen los derechos de autor de los autores originales de
-JosipTheorem/total-war-attila-llm-ai y rfuzzo/TWASE conforme a sus
-respectivas licencias MIT.
+JosipTheorem/total-war-attila-llm-ai, rfuzzo/TWASE y
+twaitwai/TWAI-Rome2_Battle-AI conforme a sus respectivas licencias MIT.
 ```
 
 ## 3. Proyectos evaluados y EXCLUIDOS (no se copia código ni recursos)

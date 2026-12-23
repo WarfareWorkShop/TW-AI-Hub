@@ -127,7 +127,8 @@ public sealed class StudioController : IDisposable
             EnableExtenderBridge = features.EnableExtenderBridge,
             EnableLivingDiplomacy = features.EnableLivingDiplomacy,
             EnableSafeConsole = features.EnableSafeConsole,
-            EnableBattleMode = features.EnableBattleMode
+            EnableBattleMode = features.EnableBattleMode,
+            EnableBattleLevel2 = features.EnableBattleLevel2
         };
         PersistSettings();
         SyncRome2FeatureConfigIfInstalled();
@@ -183,8 +184,21 @@ public sealed class StudioController : IDisposable
             throw new ArgumentException($"Unknown provider: {providerId}", nameof(providerId));
         }
 
+        var enrichedEvent = battleEvent;
+        if (battleEvent.Game == GameId.Rome2)
+        {
+            var telemetry = ReadRome2LiveBattleState()?.FormatSummary(language);
+            if (!string.IsNullOrWhiteSpace(telemetry))
+            {
+                enrichedEvent = battleEvent with
+                {
+                    Summary = $"{battleEvent.Summary} | {telemetry}"
+                };
+            }
+        }
+
         var result = await _battleAdvisor.HandleBattleEventAsync(
-            battleEvent, role, provider, modelId, allowCloudTransmission,
+            enrichedEvent, role, provider, modelId, allowCloudTransmission,
             leaderId, strategyId, CurrentVoiceSettings(), language, cancellationToken).ConfigureAwait(false);
 
         if (result.ShouldSpeakAloud)
@@ -213,8 +227,18 @@ public sealed class StudioController : IDisposable
             throw new ArgumentException($"Unknown provider: {providerId}", nameof(providerId));
         }
 
+        var enrichedOrder = orderText;
+        if (game == GameId.Rome2)
+        {
+            var telemetry = ReadRome2LiveBattleState()?.FormatSummary(language);
+            if (!string.IsNullOrWhiteSpace(telemetry))
+            {
+                enrichedOrder = $"{orderText} | {telemetry}";
+            }
+        }
+
         var result = await _battleAdvisor.IssueStaffOrderAsync(
-            game, factionId, "opponent", orderText, role, provider, modelId,
+            game, factionId, "opponent", enrichedOrder, role, provider, modelId,
             allowCloudTransmission, leaderId, strategyId, CurrentVoiceSettings(), language, cancellationToken).ConfigureAwait(false);
 
         if (result.ShouldSpeakAloud)
@@ -232,6 +256,12 @@ public sealed class StudioController : IDisposable
     {
         var detected = DetectGames().FirstOrDefault(g => g.Game == GameId.Rome2);
         return detected is null ? null : new BattleLogTailer(detected.InstallPath).ReadProbeReport();
+    }
+
+    public static Rome2BattleLiveState? ReadRome2LiveBattleState()
+    {
+        var detected = DetectGames().FirstOrDefault(g => g.Game == GameId.Rome2);
+        return detected is null ? null : new BattleLogTailer(detected.InstallPath).ReadLiveBattleState();
     }
 
     public async Task<IReadOnlyList<Model>> LoadModelsAsync(string providerId, CancellationToken cancellationToken)

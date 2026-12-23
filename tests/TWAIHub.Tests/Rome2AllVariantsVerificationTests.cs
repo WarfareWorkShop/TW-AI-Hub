@@ -42,7 +42,8 @@ public sealed class Rome2AllVariantsVerificationTests
             "twai_r2_extender.lua",
             "twai_r2_diplomacy.lua",
             "twai_r2_console.lua",
-            "twai_r2_battle.lua"
+            "twai_r2_battle.lua",
+            "twai_r2_battle_vm.lua"
         ];
 
         foreach (var file in luaFiles)

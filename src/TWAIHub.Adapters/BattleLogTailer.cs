@@ -4,11 +4,50 @@ using TWAIHub.Contracts;
 
 namespace TWAIHub.Adapters;
 
-// Incremental tailer for twai_rome2_battle.log and reader for twai_rome2_battle_probe.json (Level 1 + Level 2 probe).
+// Live Level 2 battlefield telemetry exported by twaihub/twai_r2_battle_vm.lua (twai_rome2_battle_state.json).
+public sealed record Rome2BattleSideTelemetry(
+    int Total,
+    int Active,
+    int Routing,
+    int Infantry,
+    int Missile,
+    int Cavalry,
+    int AvgHealthPct,
+    int CenterX,
+    int CenterZ,
+    bool GeneralAlive,
+    int GeneralHealthPct);
+
+public sealed record Rome2BattleLiveState(
+    string Version,
+    string Phase,
+    int ElapsedSeconds,
+    bool Level2Active,
+    Rome2BattleSideTelemetry? Player,
+    Rome2BattleSideTelemetry? Enemy)
+{
+    public string FormatSummary(ContentLanguage language)
+    {
+        var en = language == ContentLanguage.En;
+        var p = Player;
+        var e = Enemy;
+        if (p is null || e is null)
+        {
+            return string.Empty;
+        }
+
+        return en
+            ? $"Live Battle Telemetry (Level 2 | phase={Phase}, t={ElapsedSeconds}s): Player active={p.Active}/{p.Total} (routing={p.Routing}, inf={p.Infantry}, mis={p.Missile}, cav={p.Cavalry}, avgHP={p.AvgHealthPct}%, general={(p.GeneralAlive ? $"{p.GeneralHealthPct}%" : "ROUTED/FALLEN")}) vs Enemy active={e.Active}/{e.Total} (routing={e.Routing}, inf={e.Infantry}, mis={e.Missile}, cav={e.Cavalry}, avgHP={e.AvgHealthPct}%, general={(e.GeneralAlive ? $"{e.GeneralHealthPct}%" : "ROUTED/FALLEN")})."
+            : $"Telemetría real de batalla (Nivel 2 | fase={(Phase == "deploy" ? "despliegue" : "combate")}, t={ElapsedSeconds}s): Jugador activas={p.Active}/{p.Total} (huyendo={p.Routing}, inf={p.Infantry}, proy={p.Missile}, cab={p.Cavalry}, saludMedia={p.AvgHealthPct}%, general={(p.GeneralAlive ? $"{p.GeneralHealthPct}%" : "CAÍDO/EN HUIDA")}) contra Enemigo activas={e.Active}/{e.Total} (huyendo={e.Routing}, inf={e.Infantry}, proy={e.Missile}, cab={e.Cavalry}, saludMedia={e.AvgHealthPct}%, general={(e.GeneralAlive ? $"{e.GeneralHealthPct}%" : "CAÍDO/EN HUIDA")}).";
+    }
+}
+
+// Incremental tailer for twai_rome2_battle.log and reader for twai_rome2_battle_probe.json / twai_rome2_battle_state.json.
 public sealed class BattleLogTailer
 {
     public const string BattleLogFileName = "twai_rome2_battle.log";
     public const string BattleProbeFileName = "twai_rome2_battle_probe.json";
+    public const string BattleStateFileName = "twai_rome2_battle_state.json";
     public const string BattleDirectivesFileName = "twai_rome2_battle_directives.jsonl";
     private const string Marker = "[TWAI_R2_BATTLE] ";
 
@@ -26,6 +65,7 @@ public sealed class BattleLogTailer
         GameRootDirectory = Path.GetFullPath(gameRootDirectory);
         BattleLogPath = Path.Combine(GameRootDirectory, BattleLogFileName);
         BattleProbePath = Path.Combine(GameRootDirectory, BattleProbeFileName);
+        BattleStatePath = Path.Combine(GameRootDirectory, BattleStateFileName);
         BattleDirectivesPath = Path.Combine(GameRootDirectory, BattleDirectivesFileName);
         if (startAtEnd && File.Exists(BattleLogPath))
         {
@@ -36,7 +76,26 @@ public sealed class BattleLogTailer
     public string GameRootDirectory { get; }
     public string BattleLogPath { get; }
     public string BattleProbePath { get; }
+    public string BattleStatePath { get; }
     public string BattleDirectivesPath { get; }
+
+    public Rome2BattleLiveState? ReadLiveBattleState()
+    {
+        if (!File.Exists(BattleStatePath))
+        {
+            return null;
+        }
+
+        try
+        {
+            var json = File.ReadAllText(BattleStatePath, Encoding.UTF8);
+            return JsonSerializer.Deserialize<Rome2BattleLiveState>(json, JsonOptions);
+        }
+        catch (Exception ex) when (ex is IOException or JsonException)
+        {
+            return null;
+        }
+    }
 
     public Task AppendDirectiveAsync(BattleDirectiveResult directive, CancellationToken cancellationToken = default)
     {

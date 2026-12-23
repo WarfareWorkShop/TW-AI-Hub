@@ -77,13 +77,14 @@ public sealed record BattleDirectiveResult(
     bool LoggedToDebug,
     DateTimeOffset TimestampUtc);
 
-// Integrated toggle flags for the 4 mod feature areas + Battle mode (enforced in both C# and Rome II Lua).
+// Integrated toggle flags for the 4 mod feature areas + Battle L1/L3 + Battle Level 2 VM (enforced in C# and Rome II Lua).
 public sealed record ModFeaturesConfig(
     bool EnableSpatialPlanner = true,
     bool EnableExtenderBridge = true,
     bool EnableLivingDiplomacy = true,
     bool EnableSafeConsole = true,
-    bool EnableBattleMode = true)
+    bool EnableBattleMode = true,
+    bool EnableBattleLevel2 = true)
 {
     public static ModFeaturesConfig AllEnabled => new();
 }

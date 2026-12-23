@@ -12,6 +12,8 @@ twai_r2_battle = twai_r2_battle or {
     probe_file = "twai_rome2_battle_probe.json",
     directives_file = "twai_rome2_battle_directives.jsonl",
     directives_ack_file = "twai_rome2_battle_acks.log",
+    mode_file = "twai_rome2_mode.txt",
+    battle_vm_script = "twaihub/twai_r2_battle_vm.lua",
     tag = "[TWAI_R2_BATTLE]",
     start_time = 0,
     last_rout_emit = 0,
@@ -22,6 +24,7 @@ twai_r2_battle = twai_r2_battle or {
     probe_written = false,
     listeners_registered = false,
     battle_vm_initialized = false,
+    battlefield_registered = false,
     processed_directives = {}
 };
 
@@ -260,6 +263,63 @@ function twai_r2_battle.register_listeners(root_state)
     if r2b_attach("BattleCompleted", function(_)
         if not battle_enabled() then return false; end;
         r2b_emit("BattleCompleted", "player", "enemy", "Battle completed. Ready for post-battle chronicle.");
+        return false;
+    end) then attached = attached + 1; end;
+
+    -- Level 2 Battle VM hook (MIT pattern inspired by twaitwai/TWAI-Rome2_Battle-AI):
+    --   * Campaign UI -> registers global custom battlefield script for all non-tutorial campaign battles.
+    --   * Battle UI after FrontEnd UI -> loads twaihub.twai_r2_battle_vm directly inside Custom Battles.
+    if r2b_attach("UICreated", function(context)
+        if not battle_enabled() then return false; end;
+        local ui_name = nil;
+        pcall(function() ui_name = context and context.string; end);
+        if ui_name == "FrontEnd UI" then
+            pcall(function()
+                if io and io.open then
+                    local f = io.open(twai_r2_battle.mode_file, "w");
+                    if f then f:write("frontend"); f:close(); end;
+                end;
+            end);
+        elseif ui_name == "Campaign UI" then
+            pcall(function()
+                if io and io.open then
+                    local f = io.open(twai_r2_battle.mode_file, "w");
+                    if f then f:write("campaign"); f:close(); end;
+                end;
+            end);
+            if not twai_r2_battle.battlefield_registered then
+                local camp = tostring(campaign_name or "");
+                local is_prologue = (string.match(camp, "^prologue_") ~= nil);
+                if not is_prologue then
+                    pcall(function()
+                        local gi = nil;
+                        if scripting and scripting.game_interface then
+                            gi = scripting.game_interface;
+                        elseif cm and cm.game_interface then
+                            gi = cm.game_interface;
+                        end;
+                        if gi and type(gi.add_custom_battlefield) == "function" then
+                            pcall(function() gi:remove_custom_battlefield("twaihub"); end);
+                            gi:add_custom_battlefield("twaihub", 0, 0, 1000000, false, "", twai_r2_battle.battle_vm_script, "", 0);
+                            twai_r2_battle.battlefield_registered = true;
+                            r2b_append(twai_r2_battle.log_file, twai_r2_battle.tag .. " LEVEL2_CAMPAIGN_BATTLEFIELD_REGISTERED " .. twai_r2_battle.battle_vm_script);
+                        end;
+                    end);
+                end;
+            end;
+        elseif ui_name == "Battle UI" then
+            local prev_mode = "";
+            pcall(function()
+                if io and io.open then
+                    local f = io.open(twai_r2_battle.mode_file, "r");
+                    if f then prev_mode = tostring(f:read("*l") or ""); f:close(); end;
+                end;
+            end);
+            if string.match(prev_mode, "frontend") then
+                local ok_vm = pcall(function() require("twaihub.twai_r2_battle_vm"); end);
+                r2b_append(twai_r2_battle.log_file, twai_r2_battle.tag .. " LEVEL2_CUSTOM_BATTLE_VM loaded=" .. tostring(ok_vm));
+            end;
+        end;
         return false;
     end) then attached = attached + 1; end;
 

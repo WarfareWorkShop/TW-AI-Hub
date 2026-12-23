@@ -18,7 +18,7 @@ public sealed class Rome2ClonesTests
             Rome2ModInstaller.BuildPack(templateDir, packPath);
             var (header, entries) = Pfh4PackFile.ReadIndex(packPath);
             Assert.Equal(Pfh4PackType.Mod, header.PackType);
-            Assert.Equal(9, entries.Count);
+            Assert.Equal(10, entries.Count);
 
             var paths = entries.Select(e => e.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
             Assert.Contains(@"lua_scripts\all_scripted.lua", paths);
@@ -30,6 +30,7 @@ public sealed class Rome2ClonesTests
             Assert.Contains(@"lua_scripts\twai_r2_diplomacy.lua", paths);
             Assert.Contains(@"lua_scripts\twai_r2_console.lua", paths);
             Assert.Contains(@"lua_scripts\twai_r2_battle.lua", paths);
+            Assert.Contains(@"twaihub\twai_r2_battle_vm.lua", paths);
         }
         finally
         {

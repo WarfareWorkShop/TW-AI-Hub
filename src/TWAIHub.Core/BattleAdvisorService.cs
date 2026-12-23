@@ -18,7 +18,10 @@ public sealed class BattleAdvisorService
         "FLANK_RIGHT",
         "PRESS_CENTER",
         "PROTECT_GENERAL",
-        "REFORM_RESERVE"
+        "REFORM_RESERVE",
+        "WITHDRAW_REFORM",
+        "SKIRMISH",
+        "RELEASE_AI"
     };
 
     private readonly SqliteMemoryStore? _sqlite;

@@ -24,14 +24,16 @@ public sealed record StudioSettings(
     bool EnableExtenderBridge = true,
     bool EnableLivingDiplomacy = true,
     bool EnableSafeConsole = true,
-    bool EnableBattleMode = true)
+    bool EnableBattleMode = true,
+    bool EnableBattleLevel2 = true)
 {
     public ModFeaturesConfig ToModFeaturesConfig() => new(
         EnableSpatialPlanner,
         EnableExtenderBridge,
         EnableLivingDiplomacy,
         EnableSafeConsole,
-        EnableBattleMode);
+        EnableBattleMode,
+        EnableBattleLevel2);
 
     public static StudioSettings Default => new(
         ProviderFactory.OllamaDefaultUrl,

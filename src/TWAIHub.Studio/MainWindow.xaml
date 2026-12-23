@@ -434,7 +434,8 @@
                                 <CheckBox x:Name="FeatExtenderCheck" IsChecked="True" Margin="0,0,18,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
                                 <CheckBox x:Name="FeatDiplomacyCheck" IsChecked="True" Margin="0,0,18,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
                                 <CheckBox x:Name="FeatConsoleCheck" IsChecked="True" Margin="0,0,18,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
-                                <CheckBox x:Name="FeatBattleCheck" IsChecked="True" Margin="0,0,0,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
+                                <CheckBox x:Name="FeatBattleCheck" IsChecked="True" Margin="0,0,18,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
+                                <CheckBox x:Name="FeatBattleLevel2Check" IsChecked="True" Margin="0,0,0,6" Checked="OnModFeatureChanged" Unchecked="OnModFeatureChanged" />
                             </WrapPanel>
                         </StackPanel>
                     </Border>
@@ -486,7 +487,7 @@
             <Border Grid.Row="2" Background="{StaticResource BgSidebarBrush}" BorderBrush="{StaticResource BorderHairlineBrush}"
                     BorderThickness="1" CornerRadius="6" Padding="12,6" Margin="0,12,0,0">
                 <DockPanel>
-                    <TextBlock x:Name="StatusVersion" DockPanel.Dock="Right" Text="v1.1.3-beta" FontSize="11"
+                    <TextBlock x:Name="StatusVersion" DockPanel.Dock="Right" Text="v1.2.0-beta" FontSize="11"
                                Foreground="{StaticResource GoldPrimaryBrush}" FontFamily="{StaticResource MonoFont}" />
                     <TextBlock x:Name="StatusText" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
                 </DockPanel>

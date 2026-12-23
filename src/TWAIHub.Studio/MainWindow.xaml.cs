@@ -151,7 +151,8 @@ public partial class MainWindow : Window, IDisposable
         FeatExtenderCheck.Content = en ? "Bidirectional Bridge & ACKs (MIT)" : "Puente Bidireccional, Snapshot y ACKs (MIT)";
         FeatDiplomacyCheck.Content = en ? "Living Diplomacy, Inbox & Promises" : "Diplomacia Viva, Buzón y Promesas";
         FeatConsoleCheck.Content = en ? "Safe Sandbox Console" : "Consola Sandbox Segura";
-        FeatBattleCheck.Content = en ? "Battles Module (L1 + L2 Probe)" : "Módulo de Batallas (N1 + Sonda N2)";
+        FeatBattleCheck.Content = en ? "Battles Module (L1 + L3 Advisor/Voice)" : "Módulo de Batallas (N1 + N3 Asesor/Voz)";
+        FeatBattleLevel2Check.Content = en ? "Battle Tactical Control L2 (Live VM, MIT)" : "Control Táctico Batalla N2 (VM Real, MIT)";
         UpdateBridgeButtonLabel();
         RefreshMemoryButton.Content = s.RefreshMemoryButton;
         ApiKeyPrompt.Text = s.ApiKeyPlaceholder;
@@ -377,6 +378,7 @@ public partial class MainWindow : Window, IDisposable
             FeatDiplomacyCheck.IsChecked = cfg.EnableLivingDiplomacy;
             FeatConsoleCheck.IsChecked = cfg.EnableSafeConsole;
             FeatBattleCheck.IsChecked = cfg.EnableBattleMode;
+            FeatBattleLevel2Check.IsChecked = cfg.EnableBattleLevel2;
         }
         finally
         {
@@ -396,7 +398,8 @@ public partial class MainWindow : Window, IDisposable
             EnableExtenderBridge: FeatExtenderCheck.IsChecked == true,
             EnableLivingDiplomacy: FeatDiplomacyCheck.IsChecked == true,
             EnableSafeConsole: FeatConsoleCheck.IsChecked == true,
-            EnableBattleMode: FeatBattleCheck.IsChecked == true);
+            EnableBattleMode: FeatBattleCheck.IsChecked == true,
+            EnableBattleLevel2: FeatBattleLevel2Check.IsChecked == true);
         _controller.UpdateModFeatures(cfg);
         var en = _language == ContentLanguage.En;
         StatusText.Text = en

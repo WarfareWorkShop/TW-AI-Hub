@@ -2,6 +2,15 @@
 
 # Changelog
 
+## 1.2.0-beta — 2026-12-23
+
+- **Nivel 2 real en batallas de Total War: Rome II (`twai_rome2.pack` v1.2.0, 10 archivos Lua — patrón MIT adaptado de `twaitwai/TWAI-Rome2_Battle-AI`):**
+  - Nuevo [twai_r2_battle_vm.lua](game-mods/rome2/twai_r2_battle_vm.lua) empaquetado en `twaihub\twai_r2_battle_vm.lua` (sin Python, sin DLLs externas y con 0 llamadas a `string.find`/`string.sub`):
+    - **Enganche automático en batallas de campaña y personalizadas:** [twai_r2_battle.lua](game-mods/rome2/twai_r2_battle.lua) registra `game:add_custom_battlefield("twaihub", ..., "twaihub/twai_r2_battle_vm.lua", ...)` en `UICreated("Campaign UI")` (excluyendo prólogos tutoriales) y carga `twaihub.twai_r2_battle_vm` en `UICreated("Battle UI")` tras `FrontEnd UI` en batallas personalizadas.
+    - **Telemetría real cada 2,5 s (`twai_rome2_battle_state.json`):** fase (`deploy`/`battle`), unidades activas/huyendo por tipo (infantería/proyectiles/caballería), salud media %, centro táctico `(X, Z)` y estado/salud del general, inyectada automáticamente por [StudioController.cs](src/TWAIHub.Studio/StudioController.cs) y [BattleLogTailer.cs](src/TWAIHub.Adapters/BattleLogTailer.cs) en todos los prompts de batalla.
+    - **Ejecución táctica real de directivas (`twai_rome2_battle_directives.jsonl` → `twai_rome2_battle_acks.log`):** traduce `HOLD_LINE`, `PROTECT_GENERAL`, `FLANK_LEFT`, `FLANK_RIGHT`, `PRESS_CENTER`, `SKIRMISH`, `WITHDRAW_REFORM` y `RELEASE_AI` en órdenes reales de `alliance:create_ai_unit_planner()` / `unitcontroller` sobre ejércitos controlados por la IA (nunca roba el control de las unidades manuales del jugador humano), con *crash guards* `pcall` y interruptor de emergencia `twai_r2_l2_off.txt`.
+- **Atribución MIT y pruebas:** añadido crédito MIT a `twaitwai/TWAI-Rome2_Battle-AI` en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); auditoría estática ampliada a los **10 scripts Lua** + nueva prueba `Level2LiveBattleTelemetryDirectivesAndTenFilePackWorkEndToEnd` (**61/61 pruebas**).
+
 ## 1.1.3-beta — 2026-12-23
 
 - **Contexto real de campaña inyectado automáticamente al LLM en Total War: Rome II:**

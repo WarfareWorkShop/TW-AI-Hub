@@ -154,4 +154,49 @@ public sealed class BattleAndMultiFactionTests
         Assert.DoesNotContain("*", rep2);
         Assert.DoesNotContain("⚔", rep2);
     }
+
+    [Fact]
+    public async Task Level2LiveBattleTelemetryDirectivesAndTenFilePackWorkEndToEnd()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), $"twaihub-l2-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        try
+        {
+            var tailer = new BattleLogTailer(dir, startAtEnd: false);
+            await File.WriteAllTextAsync(tailer.BattleStatePath,
+                "{\"version\":\"1.2.0-beta\",\"phase\":\"battle\",\"elapsedSeconds\":142,\"level2Active\":true," +
+                "\"player\":{\"total\":12,\"active\":10,\"routing\":2,\"infantry\":6,\"missile\":2,\"cavalry\":2,\"avgHealthPct\":81,\"centerX\":120,\"centerZ\":-40,\"generalAlive\":true,\"generalHealthPct\":92}," +
+                "\"enemy\":{\"total\":14,\"active\":11,\"routing\":3,\"infantry\":7,\"missile\":2,\"cavalry\":2,\"avgHealthPct\":74,\"centerX\":140,\"centerZ\":180,\"generalAlive\":true,\"generalHealthPct\":85}}");
+
+            var state = tailer.ReadLiveBattleState();
+            Assert.NotNull(state);
+            Assert.True(state!.Level2Active);
+            Assert.Equal("battle", state.Phase);
+            Assert.Equal(10, state.Player!.Active);
+            Assert.Equal(11, state.Enemy!.Active);
+
+            var summaryEs = state.FormatSummary(ContentLanguage.Es);
+            var summaryEn = state.FormatSummary(ContentLanguage.En);
+            Assert.Contains("Nivel 2", summaryEs, StringComparison.Ordinal);
+            Assert.Contains("Level 2", summaryEn, StringComparison.Ordinal);
+            Assert.Contains("10/12", summaryEs, StringComparison.Ordinal);
+            Assert.Contains("11/14", summaryEn, StringComparison.Ordinal);
+
+            Assert.Contains("WITHDRAW_REFORM", BattleAdvisorService.AllowedDirectives);
+            Assert.Contains("SKIRMISH", BattleAdvisorService.AllowedDirectives);
+            Assert.Contains("RELEASE_AI", BattleAdvisorService.AllowedDirectives);
+
+            // Verify PFH4 pack includes twaihub\twai_r2_battle_vm.lua (10 Lua files total).
+            var templateDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "game-mods", "rome2"));
+            var packPath = Path.Combine(dir, "twai_rome2.pack");
+            Rome2ModInstaller.BuildPack(templateDir, packPath);
+            var (_, entries) = Pfh4PackFile.ReadIndex(packPath);
+            Assert.Equal(10, entries.Count);
+            Assert.Contains(entries, e => e.Path.Equals("twaihub\\twai_r2_battle_vm.lua", StringComparison.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);
+        }
+    }
 }

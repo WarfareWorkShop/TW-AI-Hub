@@ -2,6 +2,15 @@
 
 # Changelog
 
+## 1.2.0-beta — 2026-12-23
+
+- **Live Level 2 Battle VM Controller for Total War: Rome II (`twai_rome2.pack` v1.2.0, 10 Lua files — MIT pattern adapted from `twaitwai/TWAI-Rome2_Battle-AI`):**
+  - New [twai_r2_battle_vm.lua](game-mods/rome2/twai_r2_battle_vm.lua) packed at `twaihub\twai_r2_battle_vm.lua` (zero Python, zero external DLLs, zero `string.find`/`string.sub` calls):
+    - **Automatic campaign & custom battle VM hook:** [twai_r2_battle.lua](game-mods/rome2/twai_r2_battle.lua) registers `game:add_custom_battlefield("twaihub", ..., "twaihub/twai_r2_battle_vm.lua", ...)` on `UICreated("Campaign UI")` (excluding tutorial prologues) and loads `twaihub.twai_r2_battle_vm` on `UICreated("Battle UI")` after `FrontEnd UI` in custom battles.
+    - **Live battlefield telemetry every 2.5s (`twai_rome2_battle_state.json`):** phase (`deploy`/`battle`), active/routing unit counts by class (infantry/missile/cavalry), average HP %, tactical center `(X, Z)`, and general status/HP %, automatically injected by [StudioController.cs](src/TWAIHub.Studio/StudioController.cs) and [BattleLogTailer.cs](src/TWAIHub.Adapters/BattleLogTailer.cs) into every battle prompt.
+    - **Real Level 2 tactical order execution (`twai_rome2_battle_directives.jsonl` → `twai_rome2_battle_acks.log`):** executes `HOLD_LINE`, `PROTECT_GENERAL`, `FLANK_LEFT`, `FLANK_RIGHT`, `PRESS_CENTER`, `SKIRMISH`, `WITHDRAW_REFORM`, and `RELEASE_AI` via `alliance:create_ai_unit_planner()` / `unitcontroller` on AI-controlled armies (never hijacking human-controlled armies), wrapped in `pcall` crash guards with emergency kill-switch `twai_r2_l2_off.txt`.
+- **MIT attribution & tests:** credited `twaitwai/TWAI-Rome2_Battle-AI` in [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md); expanded static Lua safety audit to all **10 Lua scripts** + added `Level2LiveBattleTelemetryDirectivesAndTenFilePackWorkEndToEnd` (**61/61 tests**).
+
 ## 1.1.3-beta — 2026-12-23
 
 - **Live Rome II campaign state auto-injected into LLM prompts:**

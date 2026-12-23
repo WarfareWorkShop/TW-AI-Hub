@@ -25,7 +25,8 @@ public static class Rome2FeatureConfigWriter
             $"extender={(config.EnableExtenderBridge ? 1 : 0)}",
             $"diplomacy={(config.EnableLivingDiplomacy ? 1 : 0)}",
             $"console={(config.EnableSafeConsole ? 1 : 0)}",
-            $"battle={(config.EnableBattleMode ? 1 : 0)}"
+            $"battle={(config.EnableBattleMode ? 1 : 0)}",
+            $"battle_l2={(config.EnableBattleLevel2 ? 1 : 0)}"
         };
         var path = GetConfigPath(gameRootDirectory);
         var tmp = $"{path}.{Guid.NewGuid():N}.tmp";
@@ -56,7 +57,8 @@ public static class Rome2FeatureConfigWriter
             EnableExtenderBridge: map.GetValueOrDefault("extender", true),
             EnableLivingDiplomacy: map.GetValueOrDefault("diplomacy", true),
             EnableSafeConsole: map.GetValueOrDefault("console", true),
-            EnableBattleMode: map.GetValueOrDefault("battle", true));
+            EnableBattleMode: map.GetValueOrDefault("battle", true),
+            EnableBattleLevel2: map.GetValueOrDefault("battle_l2", true));
     }
 }
 

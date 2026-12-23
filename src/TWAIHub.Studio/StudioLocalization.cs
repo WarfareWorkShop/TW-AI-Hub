@@ -50,7 +50,7 @@ public static class StudioLocalization
     public static StudioStrings For(ContentLanguage language) =>
         language == ContentLanguage.En
             ? new StudioStrings(
-                WindowTitle: "TW-AI-Hub Studio (v1.1.3-beta)",
+                WindowTitle: "TW-AI-Hub Studio (v1.2.0-beta)",
                 Subtitle: "Universal Generative AI Companion for Total War — Single-player only",
                 TabChat: "Diplomacy / Chat",
                 TabProviders: "Providers & Keys",
@@ -92,7 +92,7 @@ public static class StudioLocalization
                 StagingDoneStatus: "Isolated staging package exported with SHA-256 manifest.",
                 NoGamesFound: "No supported Total War installations detected on local drives.")
             : new StudioStrings(
-                WindowTitle: "TW-AI-Hub Studio (v1.1.3-beta)",
+                WindowTitle: "TW-AI-Hub Studio (v1.2.0-beta)",
                 Subtitle: "Compañero universal de IA generativa para Total War — Solo un jugador",
                 TabChat: "Diplomacia / Chat",
                 TabProviders: "Proveedores y Claves",
