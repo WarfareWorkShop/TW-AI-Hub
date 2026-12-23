@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TWAIHub.Adapters</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TWAIHub.Contracts\TWAIHub.Contracts.csproj" />
+    <ProjectReference Include="..\TWAIHub.Core\TWAIHub.Core.csproj" />
+  </ItemGroup>
+</Project>

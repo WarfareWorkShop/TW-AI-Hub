@@ -1,0 +1,43 @@
+<Window x:Class="TWAIHub.Studio.BattleMonitorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TW-AI-Hub — Battle Monitor"
+        Icon="pack://application:,,,/Assets/twaihub.ico"
+        Width="440" Height="560" MinWidth="360" MinHeight="400"
+        WindowStartupLocation="Manual" Left="40" Top="40"
+        Background="{StaticResource BgObsidianBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource UiFont}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="10,8" Margin="0,0,0,8">
+            <DockPanel>
+                <CheckBox x:Name="TopmostCheck" DockPanel.Dock="Right" Content="Top" FontSize="11"
+                          Checked="OnTopmostChanged" Unchecked="OnTopmostChanged" />
+                <StackPanel>
+                    <TextBlock x:Name="MonitorHeader" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="Bold"
+                               Foreground="{StaticResource GoldBrightBrush}" />
+                    <TextBlock x:Name="MonitorSubheader" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="2" Margin="0,0,0,8">
+            <TextBox x:Name="FeedOutput" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                     Background="{StaticResource BgInputBrush}" Foreground="#E2E8F0"
+                     FontFamily="{StaticResource MonoFont}" FontSize="11.5" Padding="10,8" />
+        </Border>
+
+        <DockPanel Grid.Row="2">
+            <Button x:Name="QuickOrderButton" DockPanel.Dock="Right" Style="{StaticResource GoldButton}"
+                    MinWidth="92" Height="34" Margin="8,0,0,0" Click="OnQuickOrderClick" />
+            <TextBox x:Name="QuickOrderInput" Height="34" VerticalContentAlignment="Center" FontSize="12" KeyDown="OnQuickOrderKeyDown" />
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TWAIHub.Contracts/TWAIHub.Contracts.csproj" />
+    <Project Path="src/TWAIHub.Core/TWAIHub.Core.csproj" />
+    <Project Path="src/TWAIHub.Providers/TWAIHub.Providers.csproj" />
+    <Project Path="src/TWAIHub.Adapters/TWAIHub.Adapters.csproj" />
+    <Project Path="src/TWAIHub.Companion/TWAIHub.Companion.csproj" />
+    <Project Path="src/TWAIHub.Studio/TWAIHub.Studio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TWAIHub.Tests/TWAIHub.Tests.csproj" />
+  </Folder>
+</Solution>

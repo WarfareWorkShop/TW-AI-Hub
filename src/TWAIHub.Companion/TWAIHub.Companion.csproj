@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TWAIHub.Companion</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="..\..\game-mods\**\*" Link="game-mods\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TWAIHub.Contracts\TWAIHub.Contracts.csproj" />
+    <ProjectReference Include="..\TWAIHub.Core\TWAIHub.Core.csproj" />
+    <ProjectReference Include="..\TWAIHub.Providers\TWAIHub.Providers.csproj" />
+    <ProjectReference Include="..\TWAIHub.Adapters\TWAIHub.Adapters.csproj" />
+  </ItemGroup>
+</Project>

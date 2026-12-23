@@ -1,0 +1,29 @@
+# Build outputs
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.pdb
+
+# Release archives & generated packs
+releases/
+*.zip
+*.pack
+*.sha256
+
+# Local runtime state, logs & databases
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.jsonl
+studio-settings.json
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
