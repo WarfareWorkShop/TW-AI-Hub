@@ -308,17 +308,11 @@ function twai_r2_battle.register_listeners(root_state)
                 end;
             end;
         elseif ui_name == "Battle UI" then
-            local prev_mode = "";
-            pcall(function()
-                if io and io.open then
-                    local f = io.open(twai_r2_battle.mode_file, "r");
-                    if f then prev_mode = tostring(f:read("*l") or ""); f:close(); end;
-                end;
-            end);
-            if string.match(prev_mode, "frontend") then
-                local ok_vm = pcall(function() require("twaihub.twai_r2_battle_vm"); end);
-                r2b_append(twai_r2_battle.log_file, twai_r2_battle.tag .. " LEVEL2_CUSTOM_BATTLE_VM loaded=" .. tostring(ok_vm));
-            end;
+            -- Do NOT require Battle_Script_Header / twai_r2_battle_vm from Battle UI!
+            -- Verified live in Rome II: Battle UI runs in the UI/Trigger VM where empire_battle is nil;
+            -- loading Battle_Script_Header there corrupts __game_mode, disables general buttons, and hangs battle end.
+            -- Level 2 Battle VM runs exclusively via add_custom_battlefield in campaign battles (where empire_battle exists).
+            r2b_append(twai_r2_battle.log_file, twai_r2_battle.tag .. " BATTLE_UI_READY (Level 1/3 safe mode)");
         end;
         return false;
     end) then attached = attached + 1; end;

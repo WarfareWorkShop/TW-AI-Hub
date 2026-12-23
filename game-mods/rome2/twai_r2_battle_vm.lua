@@ -13,6 +13,15 @@
 if rawget(_G, "twai_r2_bvm_active") then
     return {};
 end;
+
+-- CRITICAL SAFETY GUARD:
+-- NEVER load Battle_Script_Header / Lib_Header unless we are inside the real Battle Script VM
+-- where empire_battle exists! Loading Battle_Script_Header inside the UI/Trigger VM (e.g. Custom Battles)
+-- corrupts __game_mode and breaks general ability buttons & battle-end triggers.
+if empire_battle == nil or type(empire_battle.new) ~= "function" then
+    return {};
+end;
+
 rawset(_G, "twai_r2_bvm_active", true);
 
 local bvm = {
@@ -524,6 +533,14 @@ if bm and bvm.enabled then
         if type(bm.register_phase_change_callback) == "function" then
             bm:register_phase_change_callback("Deployment", function() bvm.phase = "deploy"; end);
             bm:register_phase_change_callback("Deployed", function() bvm.phase = "battle"; end);
+            bm:register_phase_change_callback("VictoryCountdown", function()
+                bvm.phase = "victory";
+                bvm_release_all();
+            end);
+            bm:register_phase_change_callback("Complete", function()
+                bvm.phase = "complete";
+                bvm_release_all();
+            end);
         end;
     end);
 
