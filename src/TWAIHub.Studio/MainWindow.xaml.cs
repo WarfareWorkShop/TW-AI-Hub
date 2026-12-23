@@ -147,12 +147,12 @@ public partial class MainWindow : Window, IDisposable
         ModFeaturesTitle.Text = en
             ? "Integrated Mod Modules (saved live to twai_rome2_config.txt)"
             : "Módulos integrados del mod (guardado en vivo en twai_rome2_config.txt)";
-        FeatPlannerCheck.Content = en ? "Spatial Map & Multi-Turn Planner (MIT)" : "Mapa Espacial y Planificador Multiturno (MIT)";
-        FeatExtenderCheck.Content = en ? "Bidirectional Bridge & ACKs (MIT)" : "Puente Bidireccional, Snapshot y ACKs (MIT)";
+        FeatPlannerCheck.Content = en ? "Spatial Map & Multi-Turn Planner" : "Mapa Espacial y Planificador Multiturno";
+        FeatExtenderCheck.Content = en ? "Bidirectional Bridge & ACKs" : "Puente Bidireccional, Snapshot y ACKs";
         FeatDiplomacyCheck.Content = en ? "Living Diplomacy, Inbox & Promises" : "Diplomacia Viva, Buzón y Promesas";
         FeatConsoleCheck.Content = en ? "Safe Sandbox Console" : "Consola Sandbox Segura";
         FeatBattleCheck.Content = en ? "Battles Module (L1 + L3 Advisor/Voice)" : "Módulo de Batallas (N1 + N3 Asesor/Voz)";
-        FeatBattleLevel2Check.Content = en ? "Battle Tactical Control L2 (Live VM, MIT)" : "Control Táctico Batalla N2 (VM Real, MIT)";
+        FeatBattleLevel2Check.Content = en ? "Battle Tactical Control L2 (Live VM)" : "Control Táctico Batalla N2 (VM Real)";
         UpdateBridgeButtonLabel();
         RefreshMemoryButton.Content = s.RefreshMemoryButton;
         ApiKeyPrompt.Text = s.ApiKeyPlaceholder;
@@ -1198,9 +1198,21 @@ public partial class MainWindow : Window, IDisposable
     {
         var s = StudioLocalization.For(_language);
         var games = StudioController.DetectGames();
-        GamesOutput.Text = games.Count == 0
-            ? s.NoGamesFound
-            : string.Join(Environment.NewLine, games.Select(g => $"{g.Game} | {g.DisplayName} | {g.InstallPath} | exe={g.ExecutableExists}"));
+        if (games.Count == 0)
+        {
+            GamesOutput.Text = s.NoGamesFound;
+            return;
+        }
+
+        var lines = games.Select(g => $"{g.Game} | {g.DisplayName} | {g.InstallPath} | exe={g.ExecutableExists}").ToList();
+        var r2 = games.FirstOrDefault(g => g.Game == GameId.Rome2);
+        if (r2 is not null)
+        {
+            var overhauls = Rome2OverhaulDetector.Detect(r2.InstallPath);
+            lines.Add(string.Empty);
+            lines.Add(Rome2OverhaulDetector.FormatReport(overhauls, _language));
+        }
+        GamesOutput.Text = string.Join(Environment.NewLine, lines);
     }
 
     private async void OnExportStagingClick(object sender, RoutedEventArgs e)

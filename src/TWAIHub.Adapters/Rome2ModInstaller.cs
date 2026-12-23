@@ -36,12 +36,11 @@ public static class Rome2ModInstaller
         ArgumentException.ThrowIfNullOrWhiteSpace(rome2TemplateDirectory);
         ArgumentException.ThrowIfNullOrWhiteSpace(outputPackPath);
 
-        var headerPath = Path.Combine(rome2TemplateDirectory, "campaign_script_header.lua");
         var allScriptedPath = Path.Combine(rome2TemplateDirectory, "all_scripted.lua");
         var bridgePath = Path.Combine(rome2TemplateDirectory, "twai_rome2_bridge.lua");
-        if (!File.Exists(headerPath))
+        if (!File.Exists(allScriptedPath))
         {
-            throw new FileNotFoundException("Falta campaign_script_header.lua en la plantilla de Rome II.", headerPath);
+            throw new FileNotFoundException("Falta all_scripted.lua en la plantilla de Rome II.", allScriptedPath);
         }
 
         if (!File.Exists(bridgePath))
@@ -49,24 +48,16 @@ public static class Rome2ModInstaller
             throw new FileNotFoundException("Falta twai_rome2_bridge.lua en la plantilla de Rome II.", bridgePath);
         }
 
+        // Overhaul-safe pack (compatible with DeI, Para Bellum, Radious, Wars of the Gods, 1100 AD):
+        //   - ZERO db\ tables, ZERO campaigns\*\scripting.lua, ZERO campaign_script_header.lua / battle_script_header.lua overrides.
+        //   - Attaches exclusively via lua_scripts\all_scripted.lua + isolated twai_* modules.
         var files = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase)
         {
-            ["lua_scripts\\campaign_script_header.lua"] = File.ReadAllBytes(headerPath),
+            ["lua_scripts\\all_scripted.lua"] = File.ReadAllBytes(allScriptedPath),
             ["lua_scripts\\twai_rome2_bridge.lua"] = File.ReadAllBytes(bridgePath)
         };
 
-        if (File.Exists(allScriptedPath))
-        {
-            files["lua_scripts\\all_scripted.lua"] = File.ReadAllBytes(allScriptedPath);
-        }
-
-        var battleHeaderPath = Path.Combine(rome2TemplateDirectory, "battle_script_header.lua");
-        if (File.Exists(battleHeaderPath))
-        {
-            files["lua_scripts\\battle_script_header.lua"] = File.ReadAllBytes(battleHeaderPath);
-        }
-
-        // Pack the 4 dedicated Rome II clone Lua modules + Battle module (Level 1 + Level 2 probe) when present.
+        // Pack the 4 dedicated Rome II clone Lua modules + Battle module when present.
         string[] cloneModules =
         [
             "twai_r2_planner.lua",

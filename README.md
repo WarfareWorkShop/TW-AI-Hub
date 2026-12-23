@@ -54,6 +54,7 @@ $env:NUGET_PACKAGES = '<RUTA_CACHE_NUGET>'
 - [docs/PROTOCOL.md](docs/PROTOCOL.md) — protocolo local `v1` entre juego y compañero.
 - [docs/PROVIDERS.md](docs/PROVIDERS.md) — configuración de proveedores locales y BYOK.
 - [docs/GAMES.md](docs/GAMES.md) — matriz de viabilidad y alcance realista por juego.
+- [docs/OVERHAUL_COMPATIBILITY.md](docs/OVERHAUL_COMPATIBILITY.md) — compatibilidad con overhauls (DeI, Para Bellum, Radious, Wars of the Gods, 1100 AD, TWAI).
 - [docs/INTEGRATION_PLAN_4MODS.md](docs/INTEGRATION_PLAN_4MODS.md) — plan verificado de los 4 módulos integrados (Mapa espacial, Puente/ACks, Diplomacia viva, Consola sandbox).
 - [docs/MULTIPLAYER_AND_MULTIFACTION.md](docs/MULTIPLAYER_AND_MULTIFACTION.md) — estudio técnico de multifacción y límites del multijugador.
 - [docs/TESTING.md](docs/TESTING.md) — cobertura automatizada y pruebas en vivo.

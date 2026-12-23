@@ -79,10 +79,10 @@ public sealed class Rome2IntegrationTests
             Rome2ModInstaller.BuildPack(templates, packPath);
             var (header, entries) = Pfh4PackFile.ReadIndex(packPath);
             Assert.Equal(Pfh4PackType.Mod, header.PackType);
-            Assert.Equal(3, entries.Count);
+            Assert.Equal(2, entries.Count);
             Assert.Contains(entries, e => e.Path == @"lua_scripts\all_scripted.lua");
-            Assert.Contains(entries, e => e.Path == @"lua_scripts\campaign_script_header.lua");
             Assert.Contains(entries, e => e.Path == @"lua_scripts\twai_rome2_bridge.lua");
+            Assert.DoesNotContain(entries, e => e.Path == @"lua_scripts\campaign_script_header.lua");
 
             var extracted = Encoding.UTF8.GetString(Pfh4PackFile.ReadEntryBytes(packPath, @"lua_scripts\twai_rome2_bridge.lua")!);
             Assert.Contains("twai_rome2_init", extracted);

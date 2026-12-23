@@ -18,12 +18,10 @@ public sealed class Rome2ClonesTests
             Rome2ModInstaller.BuildPack(templateDir, packPath);
             var (header, entries) = Pfh4PackFile.ReadIndex(packPath);
             Assert.Equal(Pfh4PackType.Mod, header.PackType);
-            Assert.Equal(10, entries.Count);
+            Assert.Equal(8, entries.Count);
 
             var paths = entries.Select(e => e.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
             Assert.Contains(@"lua_scripts\all_scripted.lua", paths);
-            Assert.Contains(@"lua_scripts\campaign_script_header.lua", paths);
-            Assert.Contains(@"lua_scripts\battle_script_header.lua", paths);
             Assert.Contains(@"lua_scripts\twai_rome2_bridge.lua", paths);
             Assert.Contains(@"lua_scripts\twai_r2_planner.lua", paths);
             Assert.Contains(@"lua_scripts\twai_r2_extender.lua", paths);
@@ -31,6 +29,12 @@ public sealed class Rome2ClonesTests
             Assert.Contains(@"lua_scripts\twai_r2_console.lua", paths);
             Assert.Contains(@"lua_scripts\twai_r2_battle.lua", paths);
             Assert.Contains(@"twaihub\twai_r2_battle_vm.lua", paths);
+
+            // Overhaul safety: ZERO vanilla header, DB table, or campaign script overrides (DeI / Para Bellum / Radious safe).
+            Assert.DoesNotContain(@"lua_scripts\campaign_script_header.lua", paths);
+            Assert.DoesNotContain(@"lua_scripts\battle_script_header.lua", paths);
+            Assert.DoesNotContain(paths, p => p.StartsWith(@"db\", StringComparison.OrdinalIgnoreCase));
+            Assert.DoesNotContain(paths, p => p.StartsWith(@"campaigns\", StringComparison.OrdinalIgnoreCase));
         }
         finally
         {

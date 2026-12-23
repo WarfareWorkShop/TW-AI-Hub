@@ -186,17 +186,42 @@ public sealed class BattleAndMultiFactionTests
             Assert.Contains("SKIRMISH", BattleAdvisorService.AllowedDirectives);
             Assert.Contains("RELEASE_AI", BattleAdvisorService.AllowedDirectives);
 
-            // Verify PFH4 pack includes twaihub\twai_r2_battle_vm.lua (10 Lua files total).
+            // Verify overhaul-safe PFH4 pack includes twaihub\twai_r2_battle_vm.lua (8 Lua files total, zero header overrides).
             var templateDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "game-mods", "rome2"));
             var packPath = Path.Combine(dir, "twai_rome2.pack");
             Rome2ModInstaller.BuildPack(templateDir, packPath);
             var (_, entries) = Pfh4PackFile.ReadIndex(packPath);
-            Assert.Equal(10, entries.Count);
+            Assert.Equal(8, entries.Count);
             Assert.Contains(entries, e => e.Path.Equals("twaihub\\twai_r2_battle_vm.lua", StringComparison.OrdinalIgnoreCase));
         }
         finally
         {
             if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);
         }
+    }
+
+    [Fact]
+    public void Rome2OverhaulDetectorRecognizesDeiParaBellumRadiousAndTwaiLevel2Overlap()
+    {
+        var packs = new[]
+        {
+            @"data\twai_rome2.pack",
+            @"workshop\214950\111\divide_et_impera_part1.pack",
+            @"workshop\214950\222\para_bellum_campaign.pack",
+            @"workshop\214950\333\radious_total_war_mod.pack",
+            @"workshop\214950\444\twai_rome2_battle.pack"
+        };
+
+        var detected = Rome2OverhaulDetector.DetectFromPackPaths(packs);
+        Assert.Equal(4, detected.Count);
+        Assert.True(detected.Single(d => d.Id == "dei").CompatibleWithBattleLevel2);
+        Assert.True(detected.Single(d => d.Id == "parabellum").CompatibleWithBattleLevel2);
+        Assert.True(detected.Single(d => d.Id == "radious").CompatibleWithBattleLevel2);
+        Assert.False(detected.Single(d => d.Id == "twai_battle").CompatibleWithBattleLevel2);
+
+        var reportEs = Rome2OverhaulDetector.FormatReport(detected, ContentLanguage.Es);
+        var reportEn = Rome2OverhaulDetector.FormatReport(detected, ContentLanguage.En);
+        Assert.Contains("Divide et Impera", reportEs, StringComparison.Ordinal);
+        Assert.Contains("L2=DISABLE_IN_HUB", reportEn, StringComparison.Ordinal);
     }
 }
