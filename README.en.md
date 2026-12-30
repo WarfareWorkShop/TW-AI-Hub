@@ -2,6 +2,8 @@
 
 # TW-AI-Hub — Universal Generative AI Framework for Total War
 
+<p align="center"><a href="https://ko-fi.com/X8E02CYVBM"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Warfare WorkShop on Ko-fi"></a></p>
+
 Open, independent project connecting single-player **Total War** campaigns and battles to **local** generative AI models (`Ollama`, `LM Studio`) and **cloud BYOK (Bring Your Own Key)** APIs (`OpenAI`, `Google Gemini`, `Anthropic`).
 
 > **Current status (v1.2.0-beta):** Full **TW-AI-Hub** architecture: core engine, real **SQLite** (`winsqlite3.dll`), **Windows Credential Manager** (`advapi32.dll`), token budget tracker, **114 bilingual historical/canon `soul.md` leader profiles** + 4 base strategies (**78/78 playable Rome II factions** across all 7 campaigns and all DLCs/FLCs), **3-Level Battle Mode** (Level 1 live advisor + sanitized TTS voice + 2nd-monitor window, **Level 2 native Battle VM controller `twai_r2_battle_vm.lua`** with live `twai_rome2_battle_state.json` telemetry and `unitcontroller`/`ai_unit_planner` tactical orders [MIT pattern `twaitwai/TWAI-Rome2_Battle-AI`], Level 3 Ally/Enemy roles with covert Enemy stealth & staff orders), 6 live feature toggles (`twai_rome2_config.txt`), `ScriptLogTailer`, `BattleLogTailer`, read-only Steam detector, native PFH4 packager + `ModStagingExporter` (SHA-256), 5 HTTP providers with automatic LM Link reconnect retry, **6 game adapters** (`Warhammer3`, `Rome2`, `Shogun2`, `Attila`, `ThreeKingdoms`, `TroyPharaoh`), `TWAIHub.Companion` CLI, and WPF desktop app **`TWAIHub.Studio`** (`Abrir-TWAIHub.cmd`) with custom app icon. **Live in-game verification completed for Total War: Rome II**; remaining titles verified at contract and staging level.
@@ -70,3 +72,9 @@ TW-AI-Hub is and will always remain **100% free and open-source (MIT)** with zer
 - **Steam Workshop (Total War: Rome II `.pack`):** https://steamcommunity.com/sharedfiles/filedetails/?id=3861646032
 - **ModDB:** https://www.moddb.com/mods/tw-ai-hub-generative-ai-mod-for-total-war
 - **Ko-fi (W4rfare Workshop):** https://ko-fi.com/warfareworkshop
+
+## Support Warfare WorkShop
+
+If you find this project useful, consider buying me a coffee on Ko-fi. Your support helps me spend more time on development and testing.
+
+<p align="center"><a href="https://ko-fi.com/X8E02CYVBM"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Warfare WorkShop on Ko-fi"></a></p>

@@ -2,6 +2,8 @@
 
 # TW-AI-Hub — Framework universal de IA generativa para Total War
 
+<p align="center"><a href="https://ko-fi.com/X8E02CYVBM"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Warfare WorkShop on Ko-fi"></a></p>
+
 Proyecto abierto e independiente para conectar campañas y batallas de un jugador de la saga **Total War** con modelos de IA generativa **locales** (`Ollama`, `LM Studio`) y **en la nube mediante API key propia (BYOK)** (`OpenAI`, `Google Gemini`, `Anthropic`).
 
 > **Estado actual (v1.2.0-beta):** Arquitectura completa de **TW-AI-Hub**: núcleo, **SQLite** real (`winsqlite3.dll`), **Windows Credential Manager** (`advapi32.dll`), presupuesto de tokens, **114 perfiles** históricos/canónicos `soul.md` + 4 estrategias base bilingües (**78/78 facciones jugables de Rome II** en las 7 campañas y todos los DLCs/FLCs), **Modo Batallas de 3 Niveles** (Nivel 1 asesoría/voz TTS limpia + ventana de 2.º monitor, **Nivel 2 controlador nativo en VM de batalla `twai_r2_battle_vm.lua`** con telemetría real `twai_rome2_battle_state.json` y ejecución táctica `unitcontroller`/`ai_unit_planner` [patrón MIT `twaitwai/TWAI-Rome2_Battle-AI`], Nivel 3 rol Aliada/Enemiga con sigilo y órdenes de estado mayor), 6 checkboxes en vivo (`twai_rome2_config.txt`), `ScriptLogTailer`, `BattleLogTailer`, detector Steam solo lectura, empaquetador PFH4 + `ModStagingExporter` (SHA-256), 5 proveedores HTTP con reintento ante reconexiones LM Link, **6 adaptadores de juego** (`Warhammer3`, `Rome2`, `Shogun2`, `Attila`, `ThreeKingdoms`, `TroyPharaoh`), CLI `TWAIHub.Companion` y app de escritorio WPF **`TWAIHub.Studio`** (`Abrir-TWAIHub.cmd`) con icono propio. **Integración en vivo verificada en Total War: Rome II**; resto de juegos verificados a nivel de contrato y staging.
@@ -70,3 +72,9 @@ TW-AI-Hub es y será siempre **100 % gratuito y de código abierto (MIT)**, sin 
 - **Steam Workshop (Total War: Rome II `.pack`):** https://steamcommunity.com/sharedfiles/filedetails/?id=3861646032
 - **ModDB:** https://www.moddb.com/mods/tw-ai-hub-generative-ai-mod-for-total-war
 - **Ko-fi (W4rfare Workshop):** https://ko-fi.com/warfareworkshop
+
+## Apoya a Warfare WorkShop
+
+Si este proyecto te resulta útil, puedes invitarme a un café en Ko-fi. Tu apoyo me ayuda a dedicar más tiempo al desarrollo y las pruebas.
+
+<p align="center"><a href="https://ko-fi.com/X8E02CYVBM"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Warfare WorkShop on Ko-fi"></a></p>
